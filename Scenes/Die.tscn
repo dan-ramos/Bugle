@@ -1,0 +1,324 @@
+[gd_scene load_steps=21 format=3 uid="uid://bed1o3gonuabn"]
+
+[ext_resource type="Script" uid="uid://dkw3ckw2i6g65" path="res://Scripts/dieCode.gd" id="1_p8l45"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0cbwr"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_6a1l2"]
+viewport_path = NodePath("Faces/1/vp")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uy63p"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_6a1l2")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2xnc2"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_uy63p")
+size = Vector2(1, 1)
+center_offset = Vector3(0, 0.5, 0)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_p8l45"]
+viewport_path = NodePath("Faces/2/vp")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8mq67"]
+resource_local_to_scene = true
+cull_mode = 2
+albedo_texture = SubResource("ViewportTexture_p8l45")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5wb5n"]
+material = SubResource("StandardMaterial3D_8mq67")
+size = Vector2(1, 1)
+center_offset = Vector3(0, 0, 0.5)
+orientation = 2
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_uy63p"]
+viewport_path = NodePath("Faces/3/vp")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8k4ie"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_uy63p")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xlfw6"]
+material = SubResource("StandardMaterial3D_8k4ie")
+size = Vector2(1, 1)
+center_offset = Vector3(0.5, 0, 0)
+orientation = 0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_2xnc2"]
+viewport_path = NodePath("Faces/4/vp")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hu5dd"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_2xnc2")
+
+[sub_resource type="QuadMesh" id="QuadMesh_v3glo"]
+material = SubResource("StandardMaterial3D_hu5dd")
+center_offset = Vector3(0.5, 0, 0)
+orientation = 0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ngrvk"]
+viewport_path = NodePath("Faces/5/vp")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yc4vf"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_ngrvk")
+
+[sub_resource type="QuadMesh" id="QuadMesh_o0mve"]
+material = SubResource("StandardMaterial3D_yc4vf")
+center_offset = Vector3(0, 0, 0.5)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_8mq67"]
+viewport_path = NodePath("Faces/6/vp")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sreel"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_8mq67")
+
+[sub_resource type="QuadMesh" id="QuadMesh_lt3j0"]
+material = SubResource("StandardMaterial3D_sreel")
+center_offset = Vector3(0, 0.5, 0)
+orientation = 1
+
+[node name="Die" type="RigidBody3D"]
+script = ExtResource("1_p8l45")
+
+[node name="PosNodes" type="Node3D" parent="."]
+
+[node name="1" type="Marker3D" parent="PosNodes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="2" type="Marker3D" parent="PosNodes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="3" type="Marker3D" parent="PosNodes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="4" type="Marker3D" parent="PosNodes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="5" type="Marker3D" parent="PosNodes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="6" type="Marker3D" parent="PosNodes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_0cbwr")
+
+[node name="Faces" type="Node3D" parent="."]
+process_mode = 3
+
+[node name="1" type="Node3D" parent="Faces"]
+
+[node name="Face" type="MeshInstance3D" parent="Faces/1"]
+mesh = SubResource("PlaneMesh_2xnc2")
+skeleton = NodePath("../../..")
+
+[node name="vp" type="SubViewport" parent="Faces/1"]
+size = Vector2i(256, 256)
+
+[node name="GridContainer" type="GridContainer" parent="Faces/1/vp"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.5
+offset_top = -66.0
+offset_right = 27.5
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Faces/1/vp/GridContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "1"
+
+[node name="ColorRect" type="ColorRect" parent="Faces/1/vp"]
+z_index = -1
+custom_minimum_size = Vector2(256, 256)
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="2" type="Node3D" parent="Faces"]
+
+[node name="Face" type="MeshInstance3D" parent="Faces/2"]
+mesh = SubResource("PlaneMesh_5wb5n")
+skeleton = NodePath("../../..")
+
+[node name="vp" type="SubViewport" parent="Faces/2"]
+size = Vector2i(256, 256)
+render_target_update_mode = 4
+
+[node name="GridContainer" type="GridContainer" parent="Faces/2/vp"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.5
+offset_top = -66.0
+offset_right = 27.5
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Faces/2/vp/GridContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "2"
+
+[node name="ColorRect" type="ColorRect" parent="Faces/2/vp"]
+z_index = -1
+custom_minimum_size = Vector2(256, 256)
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="3" type="Node3D" parent="Faces"]
+
+[node name="Face" type="MeshInstance3D" parent="Faces/3"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+mesh = SubResource("PlaneMesh_xlfw6")
+skeleton = NodePath("../../..")
+
+[node name="vp" type="SubViewport" parent="Faces/3"]
+size = Vector2i(256, 256)
+render_target_update_mode = 4
+
+[node name="GridContainer" type="GridContainer" parent="Faces/3/vp"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.5
+offset_top = -66.0
+offset_right = 27.5
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Faces/3/vp/GridContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "3"
+
+[node name="ColorRect" type="ColorRect" parent="Faces/3/vp"]
+z_index = -1
+custom_minimum_size = Vector2(256, 256)
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="4" type="Node3D" parent="Faces"]
+
+[node name="Face" type="MeshInstance3D" parent="Faces/4"]
+mesh = SubResource("QuadMesh_v3glo")
+skeleton = NodePath("../../..")
+
+[node name="vp" type="SubViewport" parent="Faces/4"]
+size = Vector2i(256, 256)
+render_target_update_mode = 4
+
+[node name="GridContainer" type="GridContainer" parent="Faces/4/vp"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.5
+offset_top = -66.0
+offset_right = 27.5
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Faces/4/vp/GridContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "4"
+
+[node name="ColorRect" type="ColorRect" parent="Faces/4/vp"]
+z_index = -1
+custom_minimum_size = Vector2(256, 256)
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="5" type="Node3D" parent="Faces"]
+
+[node name="Face" type="MeshInstance3D" parent="Faces/5"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+mesh = SubResource("QuadMesh_o0mve")
+skeleton = NodePath("../../..")
+
+[node name="vp" type="SubViewport" parent="Faces/5"]
+size = Vector2i(256, 256)
+render_target_update_mode = 4
+
+[node name="GridContainer" type="GridContainer" parent="Faces/5/vp"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.5
+offset_top = -66.0
+offset_right = 27.5
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Faces/5/vp/GridContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "5"
+
+[node name="ColorRect" type="ColorRect" parent="Faces/5/vp"]
+z_index = -1
+custom_minimum_size = Vector2(256, 256)
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="6" type="Node3D" parent="Faces"]
+
+[node name="Face" type="MeshInstance3D" parent="Faces/6"]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("QuadMesh_lt3j0")
+skeleton = NodePath("../../..")
+
+[node name="vp" type="SubViewport" parent="Faces/6"]
+size = Vector2i(256, 256)
+render_target_update_mode = 4
+
+[node name="GridContainer" type="GridContainer" parent="Faces/6/vp"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.5
+offset_top = -66.0
+offset_right = 27.5
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Faces/6/vp/GridContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "6"
+
+[node name="ColorRect" type="ColorRect" parent="Faces/6/vp"]
+z_index = -1
+custom_minimum_size = Vector2(256, 256)
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.80882204, 0.58805346, 0, -0.58805346, 0.80882204, 0, 0.63451326, 2.0018954)

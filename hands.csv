@@ -1,0 +1,30 @@
+Hand,Score
+1s,Value of 1s
+2s,Value of 2s
+3s,Value of 3s
+4s,Value of 4s
+5s,Value of 5s
+6s,Value of 6s
+1 Pair,Value of pair
+2 Pair,Value of pairs
+3 of a Kind,Value of 3oak
+4 of a Kind,Value of 4oak
+5 of a Kind (Bugle),50
+Full House,Value of hand
+Small Straight,15
+Medium Straight,25
+Large Straight,35
+Free Straight,"Appropriate value depending on length of straight. Above scores, but any counts"
+All odds,Value of evens
+All evens,Value of odds
+Anything under 15,Value of hand if 15 or under. Else 0
+Anything over 20,Value of hand if 20 or over. Else 0
+Snake Eyes (SRFBT),Value of other 3 dice (other than the required 2 ones)
+Double Down (Whatever you played last turn),Value of hand (as long as it's the same hand you just played)
+"Evil Pair (Discard a pair first, then 2x value)",2x pair value
+"Evil 3OAK (Discard 3 of a kind first, then 2x value)",2x 3oak value
+Quick Pair,value of pair (+15 points if your first scored hand)
+Quick 3,value of 3oak (+20 points if your first scored hand)
+Hourglass,"Chance (if hourglass has run out, 1/2 value)"
+Topdeck (has to be an actual hand from your first roll),Value of scoring dice
+Mulligan (Can only be on your second roll),Value of scoring dice

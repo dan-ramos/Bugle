@@ -1,0 +1,203 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpp54jvp3nsis"]
+
+[ext_resource type="Texture2D" uid="uid://ng0kaj4mc46y" path="res://icon.svg" id="1_7vlec"]
+[ext_resource type="Script" uid="uid://bdylplpaoxdx8" path="res://Scripts/Scoreboard.gd" id="1_f1vfw"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scoreboard" type="GridContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_f1vfw")
+
+[node name="Hand1" type="HBoxContainer" parent="Scoreboard"]
+layout_mode = 2
+
+[node name="Hand Type" type="PanelContainer" parent="Scoreboard/Hand1"]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Scoreboard/Hand1/Hand Type"]
+layout_mode = 2
+text = "Hand Type"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P1Score" type="PanelContainer" parent="Scoreboard/Hand1"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="Scoreboard/Hand1/P1Score"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+placeholder_text = "0"
+alignment = 1
+
+[node name="P2Score" type="PanelContainer" parent="Scoreboard/Hand1"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="Scoreboard/Hand1/P2Score"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+placeholder_text = "0"
+alignment = 1
+
+[node name="Hand2" type="HBoxContainer" parent="Scoreboard"]
+layout_mode = 2
+
+[node name="Hand Type" type="PanelContainer" parent="Scoreboard/Hand2"]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Scoreboard/Hand2/Hand Type"]
+layout_mode = 2
+text = "Hand Type"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P1Score" type="PanelContainer" parent="Scoreboard/Hand2"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="Scoreboard/Hand2/P1Score"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+placeholder_text = "0"
+alignment = 1
+
+[node name="P2Score" type="PanelContainer" parent="Scoreboard/Hand2"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="Scoreboard/Hand2/P2Score"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+placeholder_text = "0"
+alignment = 1
+
+[node name="Hand3" type="HBoxContainer" parent="Scoreboard"]
+layout_mode = 2
+
+[node name="Hand Type" type="PanelContainer" parent="Scoreboard/Hand3"]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Scoreboard/Hand3/Hand Type"]
+layout_mode = 2
+text = "Hand Type"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P1Score" type="PanelContainer" parent="Scoreboard/Hand3"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="Scoreboard/Hand3/P1Score"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+placeholder_text = "0"
+alignment = 1
+
+[node name="P2Score" type="PanelContainer" parent="Scoreboard/Hand3"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="Scoreboard/Hand3/P2Score"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+placeholder_text = "0"
+alignment = 1
+
+[node name="Hand4" type="HBoxContainer" parent="Scoreboard"]
+layout_mode = 2
+
+[node name="Hand Type" type="PanelContainer" parent="Scoreboard/Hand4"]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Scoreboard/Hand4/Hand Type"]
+layout_mode = 2
+text = "Hand Type"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P1Score" type="PanelContainer" parent="Scoreboard/Hand4"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="Scoreboard/Hand4/P1Score"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+placeholder_text = "0"
+alignment = 1
+
+[node name="P2Score" type="PanelContainer" parent="Scoreboard/Hand4"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="Scoreboard/Hand4/P2Score"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+placeholder_text = "0"
+alignment = 1
+
+[node name="Hand5" type="HBoxContainer" parent="Scoreboard"]
+layout_mode = 2
+
+[node name="Hand Type" type="PanelContainer" parent="Scoreboard/Hand5"]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Scoreboard/Hand5/Hand Type"]
+layout_mode = 2
+text = "Hand Type"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P1Score" type="PanelContainer" parent="Scoreboard/Hand5"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="Scoreboard/Hand5/P1Score"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+placeholder_text = "0"
+alignment = 1
+
+[node name="P2Score" type="PanelContainer" parent="Scoreboard/Hand5"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="Scoreboard/Hand5/P2Score"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+placeholder_text = "0"
+alignment = 1
+
+[node name="GenButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 72.0
+offset_right = 1045.0
+offset_bottom = 208.0
+text = "Generate Scoreboard"
+icon = ExtResource("1_7vlec")
+
+[node name="ResetButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 840.0
+offset_top = 20.0
+offset_right = 946.0
+offset_bottom = 51.0
+text = "Reset Scores"
+
+[connection signal="pressed" from="GenButton" to="Scoreboard" method="_on_button_pressed"]
+[connection signal="pressed" from="ResetButton" to="Scoreboard" method="_on_reset_pressed"]
